@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Flagchrome — Options</title>
+    <link rel="stylesheet" href="config.css">
+</head>
+<body>
+    <header>
+        <img src="/icons/default.png" alt="" width="32" height="32">
+        <h1>Flagchrome</h1>
+        <span id="versionInfo" class="muted"></span>
+    </header>
+
+    <p class="banner">
+        Unofficial Chromium port of <a href="https://flagfox.net/" target="_blank" rel="noopener">Flagfox</a> by David Garrett.
+        Altered source version &mdash; see <a href="/LICENSE.flagfox" target="_blank">LICENSE.flagfox</a>.
+    </p>
+
+    <section class="section">
+        <div class="row">
+            <label><input type="checkbox" id="showFaviconsCheckbox"> Show favicons in menus</label>
+
+            <label>
+                Open actions in
+                <select id="openInMenu">
+                    <option value="tabF">a new tab (foreground)</option>
+                    <option value="tabB">a new tab (background)</option>
+                    <option value="tabC">the current tab</option>
+                    <option value="winF">a new window (foreground)</option>
+                    <option value="winB">a new window (background)</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Actions</h2>
+        <p class="hint">
+            Check the box to show an action in the context menu. Click an action to edit its name/template
+            or assign a click binding. Hotkeys are configured at
+            <code>chrome://extensions/shortcuts</code> (Chrome) /
+            <code>edge://extensions/shortcuts</code> (Edge) /
+            <code>brave://extensions/shortcuts</code> (Brave) — the first 4 actions with a hotkey-slot
+            assignment will be mapped to the manifest's 4 user-settable shortcuts in order.
+        </p>
+        <ul id="actionsList"></ul>
+        <div class="row">
+            <button id="newActionBtn">New custom action</button>
+            <span class="muted">Actions are listed in menu order. Use the arrows to reorder.</span>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Notifications</h2>
+        <button id="resetMessagesBtn">Reset dismissed notifications</button>
+    </section>
+
+    <section class="section">
+        <h2>Reset</h2>
+        <button id="resetAllBtn" class="danger">Reset all Flagchrome settings to defaults</button>
+    </section>
+
+    <dialog id="editDialog">
+        <form method="dialog">
+            <h3 id="editTitle">Edit action</h3>
+            <label>Name
+                <input type="text" id="editName" autocomplete="off" required>
+            </label>
+            <label>Template
+                <textarea id="editTemplate" rows="3" autocomplete="off" required></textarea>
+            </label>
+            <p class="hint">
+                Placeholders: <code>{domainName}</code>, <code>{baseDomainName}</code>,
+                <code>{IPaddress}</code>, <code>{countryCode}</code>, <code>{countryName}</code>,
+                <code>{fullURL}</code>, <code>{locale}</code>, <code>{TLD}</code>.<br>
+                Prefixes: <code>copystring:</code>, <code>formfield:URL|fieldID|value|buttonID</code>,
+                <code>javascript:</code>.
+            </p>
+
+            <h4>Click binding</h4>
+            <label>
+                <select id="editIconclick">
+                    <option value="">none</option>
+                    <option value="click">single click</option>
+                    <option value="doubleclick">double click</option>
+                    <option value="tripleclick">triple click</option>
+                </select>
+            </label>
+
+            <h4>Hotkey slot</h4>
+            <label>
+                <select id="editHotkey">
+                    <option value="">none</option>
+                    <option value="slot-0">slot 1 (manifest: action-0)</option>
+                    <option value="slot-1">slot 2 (manifest: action-1)</option>
+                    <option value="slot-2">slot 3 (manifest: action-2)</option>
+                    <option value="slot-3">slot 4 (manifest: action-3)</option>
+                </select>
+            </label>
+
+            <div class="row">
+                <button id="editSaveBtn" type="button">Save</button>
+                <button id="editCancelBtn" type="button">Cancel</button>
+                <button id="editDeleteBtn" type="button" class="danger">Delete</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="config.js"></script>
+</body>
+</html>

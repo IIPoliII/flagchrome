@@ -1,0 +1,59 @@
+{
+  "name": "Flagchrome",
+  "short_name": "Flagchrome",
+  "version": "6.1.98",
+  "manifest_version": 3,
+  "author": "Poli (support@polisystems.ch). Altered source version of Flagfox by David Garrett — see LICENSE.flagfox.",
+  "default_locale": "en",
+  "description": "__MSG_desc__",
+  "icons": {
+    "16": "icons/default.png",
+    "32": "icons/default.png",
+    "48": "icons/default.png",
+    "128": "icons/default.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/default.png",
+      "32": "icons/default.png"
+    },
+    "default_title": "Flagchrome"
+  },
+  "options_ui": {
+    "page": "options/config.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "notifications",
+    "tabs",
+    "webRequest",
+    "cookies",
+    "scripting",
+    "offscreen",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*",
+        "locales/*",
+        "ipdb/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "action-0": { "description": "Flagchrome action #1 (configurable)" },
+    "action-1": { "description": "Flagchrome action #2 (configurable)" },
+    "action-2": { "description": "Flagchrome action #3 (configurable)" },
+    "action-3": { "description": "Flagchrome action #4 (configurable)" }
+  }
+}

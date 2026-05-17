@@ -1,0 +1,105 @@
+[{
+"name":"Geotool",
+"template":"https://iplookup.flagfox.net/?ip={IPaddress}&host={domainName}",
+"iconclick":"click",
+"hotkey":"Alt+Shift+G",
+"show":true
+},{
+"name":"WolframAlpha",
+"template":"https://www.wolframalpha.com/input/?i={domainName}"
+},{
+"name":"Whois",
+"template":"https://whois.domaintools.com/{domainName}",
+"iconclick":"middleclick",
+"show":true
+},{
+"name":"Virus Scan",
+"template":"https://www.virustotal.com/#/domain/{domainName}",
+"show":true
+},{
+"name":"Check Server Status",
+"template":"formfield:https://www.isitdownrightnow.com/|search|{domainName}",
+"iconclick":"doubleclick",
+"show":true
+},{
+"name":"Google",
+"template":"https://www.google.com/search?q=site:{domainName}"
+},{
+"name":"Google Translate",
+"template":"https://translate.google.com/translate?tl={locale}&u={fullUrl}",
+"show":true
+},{
+"name":"Google Cache",
+"template":"https://webcache.googleusercontent.com/search?q=cache:{fullURL}",
+"iconclick":"tripleclick",
+"show":true
+},{
+"name":"Internet Archive",
+"template":"https://web.archive.org/web/*/{fullURL}",
+"favicon":"/static/images/archive.ico"
+},{
+"name":"W3C Validator",
+"template":"https://validator.w3.org/check?uri={fullURL}",
+"favicon":"/nu/icon.png"
+},{
+"name":"W3C CSS Validator",
+"template":"https://jigsaw.w3.org/css-validator/validator?uri={fullURL}"
+},{
+"name":"SSL Server Test",
+"template":"https://www.ssllabs.com/ssltest/analyze.html?d={domainName}",
+"show":true
+},{
+"name":"SSL Checker",
+"template":"https://www.sslshopper.com/ssl-checker.html#hostname={domainName}"
+},{
+"name":"Security Observatory",
+"template":"https://observatory.mozilla.org/analyze/{domainName}",
+"favicon":"/images/favicons/favicon.ico"
+},{
+"name":"Built With",
+"template":"https://builtwith.com/{domainName}"
+},{
+"name":"URL Parser",
+"template":"javascript:{const u=new URL('{fullurl}');alert(('href,protocol,username,password,hostname,port,pathname,search,hash').split(',').filter(p=>u[p]).map(p=>(p+':  '+u[p])).join('\\n'));}"
+},{
+"name":"Ping",
+"template":"formfield:https://www.wormly.com/test-remote-ping|sensor-1-1-host|{domainName}",
+"favicon":"/favico2.ico",
+"show":true
+},{
+"name":"Traceroute",
+"template":"formfield:https://traceroute-online.com/|target|{domainName}"
+},{
+"name":"Netcraft",
+"template":"https://toolbar.netcraft.com/site_report?url={domainName}"
+},{
+"name":"IntoDNS",
+"template":"https://intodns.com/{baseDomainName}",
+"favicon":"/static/images/favicon.ico"
+},{
+"name":"My Info",
+"template":"https://iplookup.flagfox.net/",
+"show":true
+},{
+"name":"is.gd URL",
+"template":"https://is.gd/create.php?url={fullURL}"
+},{
+"name":"Copy IP",
+"template":"copystring:{IPaddress}",
+"show":true
+},{
+"name":"Copy Server Info",
+"template":"copystring:{domainName} ({IPaddress}) - {countryName} ({countryCode})"
+},{
+"name":"Wikipedia: Country",
+"template":"https://{baseLocale-UI}.wikipedia.org/wiki/Special:Search?search={countryName}&go=Go&variant={locale-UI}"
+},{
+"name":"Wikipedia: Domain",
+"template":"https://{baseLocale-UI}.wikipedia.org/wiki/Special:Search?search={baseDomainName}&go=Go&variant={locale-UI}"
+},{
+"name":"Wikipedia: TLD",
+"template":"https://{baseLocale-UI}.wikipedia.org/wiki/Special:Search?search=.{TLD}&go=Go&variant={locale-UI}"
+},{
+"name":"Page Metadata",
+"template":"javascript:alert([['URL','{fullurl}'],['title','{title}']].concat(Object.entries(getmetadata())).map(([n,c])=>('\\ud83d\\udec8 '+n+':\\n  '+c)).join('\\n'))"
+}]

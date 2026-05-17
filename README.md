@@ -14,10 +14,9 @@ The UI and tooltips are English-only in this build.
 
 ## Install
 
-This extension is **not published to the Chrome Web Store** — see [Distribution](#distribution) below for why. Each release on the [Releases page](../../releases) ships two files:
+This extension is **not published to the Chrome Web Store** — see [Distribution](#distribution) 
 
-* **`flagchrome-X.Y.Z.crx`** — single-file package, drag-drop install on browsers that allow it.
-* **`flagchrome-X.Y.Z.zip`** — unpack-and-load-unpacked, works everywhere.
+**To download the extension go in the "build" folder, and download the ZIP or the CRX.**
 
 ### Brave / Opera (drag-drop the `.crx`)
 
