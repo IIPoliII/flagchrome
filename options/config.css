@@ -1,0 +1,128 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #fafafa;
+    color: #222;
+    margin: 0;
+    padding: 24px;
+    max-width: 980px;
+    margin-inline: auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+header h1 { margin: 0; font-size: 24px; }
+
+.banner {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #7c2d12;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+.banner a { color: #9a3412; }
+
+.section {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.section h2 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.row label { display: inline-flex; align-items: center; gap: 6px; }
+
+.hint { color: #555; font-size: 12.5px; margin: 6px 0 12px 0; line-height: 1.5; }
+.muted { color: #777; font-size: 12.5px; }
+.danger { color: #b91c1c; }
+.danger:hover { color: #fff; background: #b91c1c; }
+
+button {
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font: inherit;
+}
+button:hover { background: #f3f4f6; }
+button.icon { padding: 4px 8px; }
+
+select, input[type=text], textarea {
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font: inherit;
+    background: #fff;
+}
+textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+
+#actionsList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+#actionsList li {
+    display: grid;
+    grid-template-columns: 28px 24px 1fr auto auto auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+#actionsList li:last-child { border-bottom: 0; }
+#actionsList li:hover { background: #f9fafb; }
+#actionsList img.favicon { width: 16px; height: 16px; }
+#actionsList .action-name { font-weight: 500; }
+#actionsList .action-bindings { color: #555; font-size: 12px; }
+#actionsList .action-bindings code {
+    background: #eef2ff;
+    border-radius: 3px;
+    padding: 1px 4px;
+    margin-right: 4px;
+}
+#actionsList .custom-badge {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+dialog {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+dialog h3 { margin-top: 0; }
+dialog h4 { margin: 12px 0 6px 0; }
+dialog label { display: block; margin-bottom: 10px; }
+dialog label input[type=text], dialog label textarea, dialog label select { width: 100%; display: block; margin-top: 4px; }
+dialog::backdrop { background: rgba(0,0,0,0.4); }

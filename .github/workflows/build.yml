@@ -1,0 +1,168 @@
+name: Build extension package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Override version (optional, e.g. 6.1.99)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Read manifest version
+        id: version
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION=$(node -p "require('./manifest.json').version")
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building flagchrome v$VERSION"
+
+      - name: Override manifest version (workflow_dispatch only)
+        if: ${{ inputs.version != '' }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            m.version = '${{ inputs.version }}';
+            fs.writeFileSync('manifest.json', JSON.stringify(m, null, 2));
+          "
+
+      - name: Validate manifest
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('defaultactions.json','utf8'))"
+
+      - name: Syntax-check JavaScript
+        run: |
+          for f in background.js content.js offscreen.js src/*.js options/*.js; do
+            node --check "$f"
+          done
+
+      - name: Stage runtime files
+        run: |
+          # Copy only what the extension needs at runtime into ./dist.
+          # Same set as the zip — everything else (.github, *.md, .gitignore) is excluded.
+          mkdir -p dist
+          cp -r \
+            manifest.json \
+            background.js \
+            content.js \
+            offscreen.html \
+            offscreen.js \
+            defaultactions.json \
+            src \
+            options \
+            icons \
+            ipdb \
+            _locales \
+            locales \
+            LICENSE.flagfox \
+            dist/
+          # Strip any dev junk that snuck in.
+          find dist -name ".DS_Store" -delete
+          find dist -name "Thumbs.db" -delete
+          ls -la dist/
+
+      - name: Build zip
+        run: |
+          ZIP_NAME="flagchrome-${{ steps.version.outputs.version }}.zip"
+          (cd dist && zip -r "../$ZIP_NAME" .)
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+          ls -lh "$ZIP_NAME"
+
+      - name: Set up Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Restore CRX signing key
+        id: crx-key
+        run: |
+          if [ -n "${{ secrets.CRX_PRIVATE_KEY }}" ]; then
+            printf '%s' "${{ secrets.CRX_PRIVATE_KEY }}" > flagchrome.pem
+            echo "stable=true" >> "$GITHUB_OUTPUT"
+            echo "Using CRX_PRIVATE_KEY secret (extension ID will be stable across releases)"
+          else
+            echo "stable=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CRX_PRIVATE_KEY secret not set. A fresh key will be generated for this build."
+            echo "::warning::The extension ID will be different from previous releases. Save the .pem from the run artifacts and add it as CRX_PRIVATE_KEY to keep the ID stable."
+          fi
+
+      - name: Pack .crx
+        run: |
+          CHROME_BIN="${{ steps.setup-chrome.outputs.chrome-path }}"
+          CRX_NAME="flagchrome-${{ steps.version.outputs.version }}.crx"
+
+          if [ -f flagchrome.pem ]; then
+            "$CHROME_BIN" --no-sandbox \
+              --pack-extension="$PWD/dist" \
+              --pack-extension-key="$PWD/flagchrome.pem"
+          else
+            "$CHROME_BIN" --no-sandbox \
+              --pack-extension="$PWD/dist"
+          fi
+
+          # Chrome writes dist.crx (and dist.pem if no key was provided) next to ./dist.
+          mv dist.crx "$CRX_NAME"
+          echo "CRX_NAME=$CRX_NAME" >> "$GITHUB_ENV"
+
+          if [ -f dist.pem ]; then
+            mv dist.pem flagchrome.pem
+          fi
+          ls -lh "$CRX_NAME"
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: flagchrome-${{ steps.version.outputs.version }}
+          path: |
+            ${{ env.ZIP_NAME }}
+            ${{ env.CRX_NAME }}
+          retention-days: 30
+
+      - name: Upload private key as artifact (only if freshly generated)
+        if: steps.crx-key.outputs.stable == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flagchrome-${{ steps.version.outputs.version }}-PRIVATE-KEY
+          path: flagchrome.pem
+          retention-days: 7
+
+      - name: Create GitHub Release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.ZIP_NAME }}
+            ${{ env.CRX_NAME }}
+          generate_release_notes: true
+          body: |
+            ## Flagchrome ${{ steps.version.outputs.version }}
+
+            Two download formats, pick what works for your browser:
+
+            * **`${{ env.CRX_NAME }}`** — single-file package. Works for drag-drop install on **Brave** (`brave://extensions/` → Developer mode on → drop file). Modern **Chrome** blocks drag-drop `.crx` install, so use the zip instead.
+            * **`${{ env.ZIP_NAME }}`** — works everywhere: unzip and load via `chrome://extensions/` → Developer mode → **Load unpacked**.
+
+            This release is **not** published to the Chrome Web Store. See the [Distribution section of the README](https://github.com/${{ github.repository }}/blob/main/README.md#distribution) for why.

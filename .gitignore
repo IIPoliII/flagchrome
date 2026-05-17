@@ -1,0 +1,9 @@
+node_modules/
+*.zip
+flagchrome-*.zip
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+_flagfox_src/
