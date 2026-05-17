@@ -1,6 +1,10 @@
 node_modules/
 *.zip
 flagchrome-*.zip
+flagchrome-*.crx
+*.pem
+build/
+dist/
 .DS_Store
 Thumbs.db
 *.log
