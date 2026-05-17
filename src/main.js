@@ -254,6 +254,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
 async function handleOptionsMessage(msg) {
     switch (msg.cmd) {
+        case "getPopupInfo":
+            return await getPopupInfo();
         case "getState":
             await waitGeneralStartup();
             return {
@@ -332,5 +334,59 @@ async function handleOptionsMessage(msg) {
             return await getFullCountriesList();
         default:
             return { error: "unknown command: " + msg.cmd };
+    }
+}
+
+async function getPopupInfo() {
+    await waitGeneralStartup();
+
+    const tab = await getCurrentTab();
+    if (!tab || !isNonEmptyString(tab.url)) {
+        return { error: "No active tab URL." };
+    }
+
+    const location = await newLocation(tab.url, tab.id, false, 3000);
+    await location.getMetadata(["cnames", "title"]).catch(Nothing);
+    const effective = location.getEffectiveLocation();
+
+    let geotoolUrl = "";
+    let lookupAvailable = Boolean((location.host || location.ip) && !effective.local && !effective.special);
+    if (lookupAvailable) {
+        const geotoolTemplate = "https://" + GeotoolDomainName + "/?ip={IPaddress}&host={domainName}";
+        const parsed = await parseTemplate(geotoolTemplate, location).catch(Nothing);
+        geotoolUrl = parsed && parsed.value || "";
+        if (geotoolUrl) await setGeotoolCookie().catch(Nothing);
+    }
+
+    let status = "";
+    if (effective.special) {
+        status = getPopupStatusForSpecial(effective.special[0]);
+    } else if (!location.ip && location.host) {
+        status = "Waiting for an observed network IP.";
+    }
+
+    return {
+        title: tab.title || location.title || "",
+        url: location.url || tab.url,
+        host: location.host || "",
+        ip: location.ip || "",
+        countryCode: location.country || "",
+        countryName: location.countryname || "",
+        iconUrl: chrome.runtime.getURL(iconPath(effective.icon || "default")),
+        geotoolUrl,
+        lookupAvailable,
+        status
+    };
+}
+
+function getPopupStatusForSpecial(specialName) {
+    switch (specialName) {
+        case "localfile": return "Local file.";
+        case "internalfile": return "Internal browser page.";
+        case "localhost": return "Localhost.";
+        case "privateip": return "Private network address.";
+        case "offlinemode": return "Offline.";
+        case "lookuperror": return "Lookup error.";
+        default: return specialName || "";
     }
 }

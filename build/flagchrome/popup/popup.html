@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flagchrome</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <img id="flagIcon" class="flag" src="../icons/default.png" alt="">
+      <div class="header-text">
+        <h1 id="hostName">Flagchrome</h1>
+        <p id="countryName">Loading...</p>
+      </div>
+    </header>
+
+    <section class="map-shell" id="mapShell" hidden>
+      <iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <dl class="summary-grid">
+      <div class="wide">
+        <dt>Country</dt>
+        <dd class="country-line">
+          <span id="countryValue">-</span>
+          <span id="cityValue"></span>
+        </dd>
+      </div>
+      <div>
+        <dt>IPv4</dt>
+        <dd id="ipv4Value">-</dd>
+      </div>
+      <div>
+        <dt>IPv6</dt>
+        <dd id="ipv6Value">-</dd>
+      </div>
+      <div>
+        <dt>ISP</dt>
+        <dd id="ispValue">-</dd>
+      </div>
+    </dl>
+
+    <p id="statusLine" class="status">Loading...</p>
+
+    <section id="morePanel" class="more" hidden>
+      <dl id="moreList" class="more-list"></dl>
+    </section>
+
+    <footer class="actions">
+      <button id="seeMoreButton" type="button" disabled>See more</button>
+      <button id="openGeotoolButton" type="button" disabled>Open Geotool</button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

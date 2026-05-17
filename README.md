@@ -8,7 +8,7 @@ Maintained by **Poli** — `support@polisystems.ch`.
 
 ## What it does
 
-Shows the country flag of the server hosting the current page, next to the address bar. Clicking the flag opens a [Geotool](https://iplookup.flagfox.net) lookup by default. Right-clicking the flag (or any page element) opens a Flagchrome submenu with WHOIS, VirusTotal, Google Cache, Internet Archive, SSL Server Test, Copy IP, and other configurable actions.
+Shows the country flag of the server hosting the current page, next to the address bar. Clicking the flag opens a compact lookup popup with country, IP, ISP, and map details from [Geotool](https://iplookup.flagfox.net). Right-clicking the flag (or any page element) opens a Flagchrome submenu with WHOIS, VirusTotal, Google Cache, Internet Archive, SSL Server Test, Copy IP, and other configurable actions.
 
 The UI and tooltips are English-only in this build.
 

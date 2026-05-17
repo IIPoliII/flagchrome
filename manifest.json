@@ -20,7 +20,11 @@
       "16": "icons/default.png",
       "32": "icons/default.png"
     },
-    "default_title": "Flagchrome"
+    "default_title": "Flagchrome",
+    "default_popup": "popup/popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src https://www.google.com"
   },
   "options_ui": {
     "page": "options/config.html",

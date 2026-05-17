@@ -38,7 +38,7 @@ $files = @(
     "manifest.json", "background.js", "content.js", "offscreen.html", "offscreen.js",
     "defaultactions.json", "LICENSE.flagfox"
 )
-$dirs = @("src", "options", "icons", "ipdb", "_locales", "locales")
+$dirs = @("src", "options", "popup", "icons", "ipdb", "_locales", "locales")
 
 foreach ($f in $files) { Copy-Item (Join-Path $root $f) (Join-Path $stage $f) }
 foreach ($d in $dirs)  { Copy-Item -Recurse (Join-Path $root $d) (Join-Path $stage $d) }
